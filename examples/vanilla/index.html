@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>egao-ts vanilla example</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: #111;
+        color: #f4f4f4;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        gap: 1rem;
+      }
+      canvas {
+        width: min(90vw, 640px);
+        height: min(45vw, 320px);
+        background: #000;
+        image-rendering: pixelated;
+        border-radius: 12px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+      }
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.55rem 0.9rem;
+        background: #2a2a2a;
+        color: inherit;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: #f4f4f4;
+        color: #111;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="face" width="640" height="320"></canvas>
+    <nav>
+      <button data-face="idle">Idle</button>
+      <button data-face="wake">Wake</button>
+      <button data-face="listen">Listen</button>
+      <button data-face="think">Think</button>
+      <button data-face="speak">Speak</button>
+      <button data-face="sleep">Sleep</button>
+      <button data-face="happy">Happy</button>
+      <button data-face="surprised">Surprised</button>
+    </nav>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

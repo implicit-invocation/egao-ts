@@ -1,0 +1,113 @@
+{
+  "name": "egao-ts",
+  "version": "0.1.0",
+  "description": "WebGL2 player and GIF converter for 1-bit packed monochrome face animations",
+  "type": "module",
+  "sideEffects": false,
+  "packageManager": "bun@1.3.14",
+  "license": "MIT",
+  "author": "implicit-invocation",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/implicit-invocation/egao-ts.git"
+  },
+  "homepage": "https://github.com/implicit-invocation/egao-ts#readme",
+  "bugs": {
+    "url": "https://github.com/implicit-invocation/egao-ts/issues"
+  },
+  "keywords": [
+    "webgl2",
+    "animation",
+    "monochrome",
+    "pixel",
+    "gif",
+    "face"
+  ],
+  "bin": {
+    "egao": "./dist/esm/converter/cli.js"
+  },
+  "main": "./dist/cjs/index.cjs",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.cjs"
+    },
+    "./converter": {
+      "types": "./dist/types/converter/index.d.ts",
+      "import": "./dist/esm/converter/index.js",
+      "require": "./dist/cjs/converter/index.cjs"
+    },
+    "./anims": {
+      "types": "./dist/types/anims/index.d.ts",
+      "import": "./dist/esm/anims/index.js",
+      "require": "./dist/cjs/anims/index.cjs"
+    },
+    "./anims/idle": {
+      "types": "./dist/types/anims/idle.d.ts",
+      "import": "./dist/esm/anims/idle.js",
+      "require": "./dist/cjs/anims/idle.cjs"
+    },
+    "./anims/wake": {
+      "types": "./dist/types/anims/wake.d.ts",
+      "import": "./dist/esm/anims/wake.js",
+      "require": "./dist/cjs/anims/wake.cjs"
+    },
+    "./anims/listen": {
+      "types": "./dist/types/anims/listen.d.ts",
+      "import": "./dist/esm/anims/listen.js",
+      "require": "./dist/cjs/anims/listen.cjs"
+    },
+    "./anims/think": {
+      "types": "./dist/types/anims/think.d.ts",
+      "import": "./dist/esm/anims/think.js",
+      "require": "./dist/cjs/anims/think.cjs"
+    },
+    "./anims/speak": {
+      "types": "./dist/types/anims/speak.d.ts",
+      "import": "./dist/esm/anims/speak.js",
+      "require": "./dist/cjs/anims/speak.cjs"
+    },
+    "./anims/sleep": {
+      "types": "./dist/types/anims/sleep.d.ts",
+      "import": "./dist/esm/anims/sleep.js",
+      "require": "./dist/cjs/anims/sleep.cjs"
+    },
+    "./anims/happy": {
+      "types": "./dist/types/anims/happy.d.ts",
+      "import": "./dist/esm/anims/happy.js",
+      "require": "./dist/cjs/anims/happy.cjs"
+    },
+    "./anims/surprised": {
+      "types": "./dist/types/anims/surprised.d.ts",
+      "import": "./dist/esm/anims/surprised.js",
+      "require": "./dist/cjs/anims/surprised.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun run scripts/build.ts && bun run build:types",
+    "build:types": "bunx tsc -p tsconfig.build.json --emitDeclarationOnly && bun run scripts/fix-dts.ts",
+    "build:anims": "bun run scripts/build-prebuilt.ts",
+    "example": "bun run scripts/serve-example.ts",
+    "test": "bun test test/pack-bits.test.ts test/shader-layout.test.ts test/converter.test.ts test/timing.test.ts test/exports.test.ts test/renderer.browser.test.ts",
+    "test:browser": "bun run scripts/test-browser.ts",
+    "check:exports": "bun run scripts/validate-exports.ts",
+    "prepublishOnly": "bun run build && bun test && bun run check:exports"
+  },
+  "dependencies": {
+    "gifuct-js": "^2.1.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "gifenc": "^1.0.3",
+    "typescript": "5.9.3"
+  }
+}
