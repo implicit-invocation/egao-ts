@@ -16,7 +16,8 @@ describe("package exports", () => {
       expect(pkg.exports[`./anims/${name}`].require).toBe(`./dist/cjs/anims/${name}.cjs`);
     }
     expect(pkg.exports["."].import).toBe("./dist/esm/index.js");
-    expect(pkg.exports["./converter"].import).toBe("./dist/esm/converter/index.js");
+    expect(pkg.exports["./converter"]).toBeUndefined();
+    expect(pkg.bin).toBeUndefined();
   });
 
   test("root source does not import converter or animation payloads", async () => {

@@ -2,7 +2,7 @@
 
 A small TypeScript package for displaying low-resolution monochrome animated faces in the browser.
 
-`egao-ts` converts GIF frames into 1-bit packed bitmaps and plays them with WebGL2. Packed bytes are uploaded as an integer texture; a fragment shader unpacks each logical pixel and scales it with hard edges.
+`egao-ts` plays 1-bit packed monochrome face animations with WebGL2. Packed bytes are uploaded as an integer texture; a fragment shader unpacks each logical pixel. The published package ships the player plus prebuilt faces. The GIF converter stays in this repository for local use after cloning.
 
 ```text
 GIF / animation source
@@ -51,7 +51,7 @@ Frame `i` starts at `i * bytesPerFrame` in the concatenated `Uint8Array`.
 bun add egao-ts
 ```
 
-This repository uses Bun for package management, tests, builds, and the CLI. Publish with `bun publish`.
+This repository uses Bun for package management, tests, and builds.
 
 ## Play a face
 
@@ -74,7 +74,7 @@ button.addEventListener("click", () => {
 });
 ```
 
-The root import is browser-safe. It does not include the GIF converter.
+The published package is browser-safe. It does not include the GIF converter.
 
 ## Prebuilt animations
 
@@ -90,10 +90,15 @@ Shipped faces: `idle`, `wake`, `listen`, `think`, `speak`, `sleep`, `happy`, `su
 
 Prebuilt faces are converted from Huy Khoong's extracted Dasai Mochi emote GIFs (`content`, `intro`, `proud`, `confused_2`, `music`, `sleepy`, `happy`, `laugh`) to 128x64 monochrome using gif2cpp-style settings: `contain`, area/bilinear scale, threshold 128. Playback still samples integer 1-bit pixels; optional `effects.glow` softens the OLED-style upscale.
 
-## Convert a GIF
+## Convert a GIF (clone this repo)
+
+The converter and `egao` CLI are not published to npm. Clone the repository and run them locally with Bun:
 
 ```bash
-bunx --package egao-ts egao convert input.gif \
+git clone https://github.com/implicit-invocation/egao-ts.git
+cd egao-ts
+bun install
+bun run src/converter/cli.ts convert input.gif \
   --name idle \
   --out src/anims/idle.ts \
   --width 128 \
@@ -102,10 +107,10 @@ bunx --package egao-ts egao convert input.gif \
   --threshold 128
 ```
 
-Programmatic conversion is Bun/build-time only:
+Programmatic conversion is Bun/build-time only and imported from source:
 
 ```ts
-import { convertGifToAnimation } from "egao-ts/converter";
+import { convertGifToAnimation } from "./src/converter/index.ts";
 ```
 
 Useful options: `--fit contain|cover|stretch`, `--invert`, `--loop true|false`, `--dither none|ordered|floyd-steinberg`, `--fps <n>`, `--clamp-delay`.

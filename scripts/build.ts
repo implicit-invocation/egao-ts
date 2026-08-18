@@ -24,8 +24,6 @@ const entries = [
     file: join(SRC, `anims/${name}.ts`),
     target: "browser" as const,
   })),
-  { file: join(SRC, "converter/index.ts"), target: "bun" as const },
-  { file: join(SRC, "converter/cli.ts"), target: "bun" as const },
 ];
 
 await rm(join(ROOT, "dist"), { recursive: true, force: true });
@@ -63,13 +61,4 @@ for (const entry of entries) {
   await buildOne(entry.file, CJS_OUT, "cjs", "node", "cjs");
 }
 
-const cliPath = join(ESM_OUT, "converter/cli.js");
-const cliFile = Bun.file(cliPath);
-if (await cliFile.exists()) {
-  const source = await cliFile.text();
-  if (!source.startsWith("#!/usr/bin/env bun")) {
-    await Bun.write(cliPath, `#!/usr/bin/env bun\n${source}`);
-  }
-}
-
-console.log(`Built ${entries.length} public entrypoints as ESM and CJS.`);
+console.log(`Built ${entries.length} public player/animation entrypoints as ESM and CJS.`);

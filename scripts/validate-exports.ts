@@ -22,7 +22,6 @@ const ANIMATIONS = [
 
 const requiredSubpaths = [
   ".",
-  "./converter",
   "./anims",
   ...ANIMATIONS.map((name) => `./anims/${name}`),
 ];
@@ -58,7 +57,6 @@ await mkdir(tmp, { recursive: true });
 const idleImport = join(ROOT, String((pkg.exports["./anims/idle"] as { import: string }).import));
 const wakeImport = join(ROOT, String((pkg.exports["./anims/wake"] as { import: string }).import));
 const listenImport = join(ROOT, String((pkg.exports["./anims/listen"] as { import: string }).import));
-const converterImport = join(ROOT, String((pkg.exports["./converter"] as { import: string }).import));
 const rootImport = join(ROOT, String((pkg.exports["."] as { import: string }).import));
 
 const esmEntry = join(tmp, "idle-only.mjs");
@@ -99,13 +97,16 @@ const bundledCjs = await Bun.file(join(tmp, "cjs/idle-only.js")).text();
 assertIsolated(bundledCjs, "CJS");
 
 const rootSource = await Bun.file(rootImport).text();
-if (rootSource.includes("gifuct") || rootSource.includes("convertGifToAnimation")) {
+if (
+  rootSource.includes("gifuct") ||
+  rootSource.includes("convertGifToAnimation") ||
+  rootSource.includes("converter/")
+) {
   throw new Error("Root browser bundle appears to include converter/GIF decoder code.");
 }
 
-const converterSource = await Bun.file(converterImport).text();
-if (!converterSource.includes("convertGifToAnimation") && !converterSource.includes("gifuct")) {
-  throw new Error("Converter build does not look like the converter entry.");
+if (pkg.exports["./converter"]) {
+  throw new Error("Published export map must not include ./converter.");
 }
 
 const require = createRequire(join(tmp, "consumer.cjs"));

@@ -1,4 +1,4 @@
-import { mkdir, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
@@ -20,5 +20,3 @@ async function rewrite(dir = TYPES_OUT): Promise<void> {
 }
 
 await rewrite();
-await mkdir(join(TYPES_OUT, "converter"), { recursive: true });
-await Bun.write(join(TYPES_OUT, "converter/cli.d.ts"), await Bun.file(join(ROOT, "src/converter/cli.d.ts")).text());
