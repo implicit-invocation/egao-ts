@@ -1,6 +1,6 @@
 {
   "name": "egao-ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "WebGL2 player for 1-bit packed monochrome face animations",
   "type": "module",
   "sideEffects": false,

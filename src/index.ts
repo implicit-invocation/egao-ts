@@ -20,9 +20,13 @@ import {
 } from "./core/timing.ts";
 
 export const EgaoPlayer = Player;
+export type EgaoPlayer = InstanceType<typeof Player>;
 export const EgaoRenderer = Renderer;
+export type EgaoRenderer = InstanceType<typeof Renderer>;
 export const EgaoError = ErrorBase;
+export type EgaoError = InstanceType<typeof ErrorBase>;
 export const EgaoWebGLUnsupportedError = WebGLError;
+export type EgaoWebGLUnsupportedError = InstanceType<typeof WebGLError>;
 export const bytesPerFrame = frameBytes;
 export const bytesPerRow = rowBytes;
 export const computeFitRect = fitRect;

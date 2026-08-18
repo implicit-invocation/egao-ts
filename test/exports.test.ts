@@ -46,4 +46,12 @@ describe("package exports", () => {
     expect(idleCjs.idle.width).toBe(128);
     expect(idleEsm.idle.frames.length).toBe(idleCjs.idle.frames.length);
   });
+
+  test("generated types export EgaoPlayer as an instance type", async () => {
+    const dts = join(ROOT, "dist/types/index.d.ts");
+    if (!(await Bun.file(dts).exists())) return;
+    const text = await Bun.file(dts).text();
+    expect(text).toContain("export declare const EgaoPlayer");
+    expect(text).toMatch(/export type EgaoPlayer = InstanceType<typeof Player>/);
+  });
 });
